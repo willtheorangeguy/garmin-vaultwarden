@@ -56,7 +56,7 @@ class HomeView extends WatchUi.View {
     function reload() {
         var config = Vault.settings();
         Vault.configure(config);
-        if (config == null) { showMessage("Vaultwarden", "Enter URL, API key, email and master password.", "Hold MENU for settings"); return; }
+        if (config == null) { showMessage("Setup incomplete", "Missing: " + Config.missingSetup(), "Hold MENU for Garmin settings"); return; }
         _unlocked = true;
         refresh();
     }

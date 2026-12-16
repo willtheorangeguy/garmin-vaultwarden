@@ -28,6 +28,15 @@ module Config {
 
     function flag(key) { return Properties.getValue(key) == true; }
 
+    function missingSetup() {
+        if (normalize(stringSetting("baseUrl")) == null) { return "URL"; }
+        if (trim(stringSetting("clientId")).length() == 0) { return "API client ID"; }
+        if (trim(stringSetting("clientSecret")).length() == 0) { return "API client secret"; }
+        if (trim(stringSetting("email")).length() == 0) { return "email"; }
+        if (trim(stringSetting("masterPassword")).length() == 0) { return "master password"; }
+        return "";
+    }
+
     function clearCredentials() {
         Properties.setValue("baseUrl", "");
         Properties.setValue("clientId", "");
