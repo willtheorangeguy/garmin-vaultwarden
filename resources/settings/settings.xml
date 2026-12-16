@@ -1,0 +1,5 @@
+<settings>
+    <setting propertyKey="@Properties.baseUrl" title="@Strings.AppName">
+        <settingConfig type="url"/>
+    </setting>
+</settings>

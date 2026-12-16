@@ -1,0 +1,9 @@
+<properties>
+    <property id="baseUrl" type="string"></property>
+    <property id="clientId" type="string"></property>
+    <property id="clientSecret" type="string"></property>
+    <property id="email" type="string"></property>
+    <property id="masterPassword" type="string"></property>
+    <property id="instanceName" type="string"></property>
+    <property id="lockSeconds" type="number">60</property>
+</properties>

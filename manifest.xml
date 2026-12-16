@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
-    <iq:application id="PLACEHOLDER_UUID" type="watch-app"
+    <iq:application id="f0b40b1016c54076b6bc9fc9d6a7d0c1" type="watch-app"
         name="@Strings.AppName" entry="VaultwardenApp" launcherIcon="@Drawables.LauncherIcon"
         minApiLevel="6.0.3" version="0.1.0">
         <iq:products><iq:product id="fr170"/></iq:products>

@@ -7,20 +7,20 @@ CLIENT_ID = "user.synthetic"
 CLIENT_SECRET = "synthetic-secret"
 
 SYNC = {
-    "Profile": {"Key": "2.synthetic-profile-key"},
-    "Folders": [
-        {"Id": "folder-personal", "Name": "2.synthetic-personal"},
-        {"Id": "folder-work", "Name": "2.synthetic-work"},
+    "profile": {"key": "2.synthetic-profile-key"},
+    "folders": [
+        {"id": "folder-personal", "name": "2.synthetic-personal"},
+        {"id": "folder-work", "name": "2.synthetic-work"},
     ],
-    "Ciphers": [
-        {"Id": "item-1", "Type": 1, "FolderId": "folder-personal", "Favorite": True,
-         "Name": "2.synthetic-github", "Login": {
-             "Username": "2.synthetic-user", "Password": "2.synthetic-password",
-             "Uris": [{"Uri": "2.synthetic-uri", "Match": 0}], "Totp": None}},
-        {"Id": "item-2", "Type": 1, "FolderId": "folder-work", "Favorite": False,
-         "Name": "2.synthetic-cloud", "Login": {
-             "Username": "2.synthetic-admin", "Password": "2.synthetic-secret",
-             "Uris": [{"Uri": "2.synthetic-cloud-uri", "Match": 0}], "Totp": None}},
+    "ciphers": [
+        {"id": "item-1", "type": 1, "folderId": "folder-personal", "favorite": True,
+         "name": "2.synthetic-github", "login": {
+             "username": "2.synthetic-user", "password": "2.synthetic-password",
+             "uris": [{"uri": "2.synthetic-uri", "match": 0}], "totp": None}},
+        {"id": "item-2", "type": 1, "folderId": "folder-work", "favorite": False,
+         "name": "2.synthetic-cloud", "login": {
+             "username": "2.synthetic-admin", "password": "2.synthetic-secret",
+             "uris": [{"uri": "2.synthetic-cloud-uri", "match": 0}], "totp": None}},
     ],
     "object": "sync",
 }
