@@ -1,0 +1,10 @@
+/build/
+/.local/
+*.prg
+*.iq
+*.set
+*.der
+*.pem
+*.key
+*-settings.json
+__pycache__/
