@@ -1,5 +1,23 @@
 <settings>
-    <setting propertyKey="@Properties.baseUrl" title="@Strings.AppName">
-        <settingConfig type="url"/>
+    <setting propertyKey="@Properties.instanceName" title="@Strings.Instance">
+        <settingConfig type="alphaNumeric" maxLength="72"/>
+    </setting>
+    <setting propertyKey="@Properties.baseUrl" title="@Strings.Url">
+        <settingConfig type="alphaNumeric" maxLength="512"/>
+    </setting>
+    <setting propertyKey="@Properties.clientId" title="@Strings.ClientId">
+        <settingConfig type="alphaNumeric" maxLength="512"/>
+    </setting>
+    <setting propertyKey="@Properties.clientSecret" title="@Strings.ClientSecret">
+        <settingConfig type="password" maxLength="4096"/>
+    </setting>
+    <setting propertyKey="@Properties.email" title="@Strings.Email">
+        <settingConfig type="alphaNumeric" maxLength="320"/>
+    </setting>
+    <setting propertyKey="@Properties.masterPassword" title="@Strings.MasterPassword">
+        <settingConfig type="password" maxLength="4096"/>
+    </setting>
+    <setting propertyKey="@Properties.lockSeconds" title="@Strings.LockTime">
+        <settingConfig type="numeric" min="0" max="600"/>
     </setting>
 </settings>

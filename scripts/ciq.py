@@ -38,6 +38,12 @@ def compile_app(sdk, key, action):
     elif action == "sideload": flags.append("-r")
     elif action == "test": flags.append("-t")
     java_tool(sdk, "Monkeybrains", "-f", jungle, "-y", key, "-o", app, "-w", "-l", "0", *flags)
+    settings = build / "Vaultwarden-settings.json"
+    if settings.is_file() and action in ("sideload", "package"):
+        helper = ROOT / "scripts" / "sideload-settings"
+        helper.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(settings, helper / settings.name)
+        print(f"{(helper / settings.name).relative_to(ROOT)}")
     print(f"{app.relative_to(ROOT)} ({app.stat().st_size:,} bytes)")
     return app
 

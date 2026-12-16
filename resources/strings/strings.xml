@@ -1,3 +1,10 @@
 <strings>
     <string id="AppName">Vaultwarden for Garmin</string>
+    <string id="Instance">Vaultwarden instance</string>
+    <string id="Url">Vaultwarden HTTPS URL</string>
+    <string id="ClientId">API client ID</string>
+    <string id="ClientSecret">API client secret</string>
+    <string id="Email">Account email</string>
+    <string id="MasterPassword">Master password</string>
+    <string id="LockTime">Privacy lock timeout</string>
 </strings>
