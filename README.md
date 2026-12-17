@@ -62,7 +62,7 @@ Open the app with Garmin Connect available and press START to sync. Browse saved
 
 ## Support
 
-Open a [GitHub Discussion](https://github.com/willtheorangeguy/garmin-vaultwarden/discussions/new) or file an [issue](https://github.com/willtheorangeguy/garmin-vaultwarden/issues/new/choose).
+File an [issue](https://github.com/willtheorangeguy/garmin-vaultwarden/issues/new/choose).
 
 ## Contributing
 

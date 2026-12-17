@@ -29,4 +29,4 @@ Download the [latest release](https://github.com/willtheorangeguy/garmin-vaultwa
 
 ## Support
 
-Open a [GitHub Discussion](https://github.com/willtheorangeguy/garmin-vaultwarden/discussions/new) or file an [issue](https://github.com/willtheorangeguy/garmin-vaultwarden/issues/new/choose).
+File an [issue](https://github.com/willtheorangeguy/garmin-vaultwarden/issues/new/choose).
