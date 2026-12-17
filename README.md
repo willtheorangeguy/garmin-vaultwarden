@@ -58,7 +58,7 @@ Open the app with Garmin Connect available and press START to sync. Browse saved
 
 ## Documentation
 
-[Documentation site](https://williamvdg.me/garmin-vaultwarden/) · [Documentation index](docs/index.md) · [Installation](docs/installation.md) · [Configuration](docs/configuration.md) · [Troubleshooting](docs/troubleshooting.md)
+[Documentation site](https://williamvdg.me/garmin-vaultwarden/) · [Documentation index](docs/index.md) · [Installation](docs/installation.md) · [Configuration](docs/configuration.md) · [Troubleshooting](docs/troubleshooting.md) · [Privacy](PRIVACY.md)
 
 ## Support
 
