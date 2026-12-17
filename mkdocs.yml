@@ -1,0 +1,37 @@
+INHERIT: .mkdocs-shared/shared/mkdocs.base.yml
+
+site_name: Vaultwarden for Garmin
+site_description: View personal Vaultwarden logins offline on a Garmin watch.
+site_author: willtheorangeguy
+site_url: https://williamvdg.me/garmin-vaultwarden/
+repo_url: https://github.com/willtheorangeguy/garmin-vaultwarden
+repo_name: willtheorangeguy/garmin-vaultwarden
+edit_uri: edit/master/docs/
+copyright: Copyright &copy; willtheorangeguy
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Installation: installation.md
+  - Configuration: configuration.md
+  - Usage: usage.md
+  - Troubleshooting: troubleshooting.md
+  - FAQ: faq.md
+  - Architecture: architecture.md
+  - API: api.md
+  - Security: security.md
+  - Sync service: service.md
+  - Development:
+      - Guide: development.md
+      - Testing: testing.md
+      - CI/CD: ci-cd.md
+      - Roadmap: roadmap.md
+  - About:
+      - Privacy: privacy.md
+      - License: license.md
+      - Contributing: https://github.com/willtheorangeguy/.github/blob/main/CONTRIBUTING.md
+      - Code of conduct: https://github.com/willtheorangeguy/.github/blob/main/CODE_OF_CONDUCT.md
+
+exclude_docs: |
+  docs.instructions.md
+  internal/
