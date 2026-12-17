@@ -4,17 +4,20 @@ The service sends encrypted personal logins and folder names to the watch in sma
 
 ## Run the service
 
-From the repository root on the server, build and run the container:
+Copy [docker-compose.yml](../docker-compose.yml) to the server. Create an `.env` file beside it:
 
-```sh
-docker build -t garmin-vaultwarden-sync ./service
-docker run -d --name garmin-vaultwarden-sync --restart unless-stopped \
-  -p 127.0.0.1:8080:8080 \
-  -e VAULTWARDEN_URL=https://vaultwarden.example.com \
-  garmin-vaultwarden-sync
+```dotenv
+VAULTWARDEN_URL=https://vaultwarden.example.com
 ```
 
-Set `VAULTWARDEN_URL` to the canonical address of the same Vaultwarden instance you configured on the watch. If your reverse proxy runs in Docker, you can put the service on its network and proxy to port 8080 by container name. Use an HTTP upstream only on a trusted private network.
+Use the canonical address of the Vaultwarden instance configured on the watch. Start the published image from that directory:
+
+```sh
+docker compose up -d
+curl -fsS http://127.0.0.1:8080/healthz
+```
+
+Compose pins the image to `v0.2.1`. Set `VAULTWARDEN_SYNC_TAG` in `.env` to use another published version. If your reverse proxy runs on a separate host or LXC, set `SYNC_BIND_ADDRESS` to the service host's LAN IP and point the proxy at that address. Set `SYNC_HOST_PORT` to change the published port from 8080. If the proxy shares a Docker network with the service, it can connect to the container's port 8080 by service name. Use an HTTP upstream only on a trusted private network.
 
 You can also run `python service/server.py` with Python 3.10 or later and `VAULTWARDEN_URL` set in the environment. It listens on `127.0.0.1:8080` by default.
 

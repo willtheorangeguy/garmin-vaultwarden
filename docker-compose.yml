@@ -1,0 +1,8 @@
+services:
+  garmin-vaultwarden-sync:
+    image: ghcr.io/willtheorangeguy/garmin-vaultwarden:${VAULTWARDEN_SYNC_TAG:-v0.2.1}
+    restart: unless-stopped
+    environment:
+      VAULTWARDEN_URL: ${VAULTWARDEN_URL:?Set VAULTWARDEN_URL to your Vaultwarden base URL}
+    ports:
+      - "${SYNC_BIND_ADDRESS:-127.0.0.1}:${SYNC_HOST_PORT:-8080}:8080"
