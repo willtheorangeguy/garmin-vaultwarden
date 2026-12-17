@@ -49,4 +49,4 @@ Copy the updated file to the watch. The watch downloads each selected login indi
 
 ## Sync mode
 
-Choose **Direct** for a small vault or a selection of favourites. Choose **Sync service** to download all supported logins from a larger vault. Both modes open saved logins offline after the first successful sync. Choose **Sync now** to refresh the saved copy when connected. Configure the service URL using the [service setup guide](SERVICE.md). You can switch modes from **Sync mode** in the watch app. Hold MENU from the locked screen to reach the mode picker.
+Choose **Direct** for a small vault or a selection of favourites. Choose **Sync service** to download all supported logins from a larger vault. Both modes open saved logins offline after the first successful sync. Choose **Sync now** to refresh the saved copy when connected. Configure the service URL using the [service setup guide](service.md). You can switch modes from **Sync mode** in the watch app. Hold MENU from the locked screen to reach the mode picker.

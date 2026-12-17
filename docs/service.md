@@ -4,7 +4,7 @@ The service sends encrypted personal logins and folder names to the watch in sma
 
 ## Run the service
 
-Copy [docker-compose.yml](../docker-compose.yml) to the server. Create an `.env` file beside it:
+Copy [docker-compose.yml](https://github.com/willtheorangeguy/garmin-vaultwarden/blob/HEAD/docker-compose.yml) to the server. Create an `.env` file beside it:
 
 ```dotenv
 VAULTWARDEN_URL=https://vaultwarden.example.com
