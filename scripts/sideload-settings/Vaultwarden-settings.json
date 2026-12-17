@@ -60,25 +60,10 @@
     "configMax" : null,
     "configMaxLength" : 4096
   }, {
-    "key" : "email",
+    "key" : "unlockKey",
     "valueType" : "string",
     "defaultValue" : "",
-    "configTitle" : "Email",
-    "configPrompt" : null,
-    "configType" : "alphaNumeric",
-    "configError" : null,
-    "configHelpUrl" : null,
-    "configReadonly" : false,
-    "configRequired" : false,
-    "configOptions" : null,
-    "configMin" : null,
-    "configMax" : null,
-    "configMaxLength" : 320
-  }, {
-    "key" : "masterPassword",
-    "valueType" : "string",
-    "defaultValue" : "",
-    "configTitle" : "MasterPassword",
+    "configTitle" : "UnlockKey",
     "configPrompt" : null,
     "configType" : "password",
     "configError" : null,
@@ -88,7 +73,58 @@
     "configOptions" : null,
     "configMin" : null,
     "configMax" : null,
-    "configMaxLength" : 4096
+    "configMaxLength" : 44
+  }, {
+    "key" : "favouriteIds",
+    "valueType" : "string",
+    "defaultValue" : "",
+    "configTitle" : "FavouriteIds",
+    "configPrompt" : null,
+    "configType" : "alphaNumeric",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : null,
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : 443
+  }, {
+    "key" : "syncMode",
+    "valueType" : "number",
+    "defaultValue" : 0,
+    "configTitle" : "SyncMode",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "DirectSync",
+      "value" : 0
+    }, {
+      "display" : "ServiceSync",
+      "value" : 1
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "serviceUrl",
+    "valueType" : "string",
+    "defaultValue" : "",
+    "configTitle" : "ServiceUrl",
+    "configPrompt" : null,
+    "configType" : "alphaNumeric",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : null,
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : 512
   }, {
     "key" : "lockSeconds",
     "valueType" : "number",
@@ -108,13 +144,17 @@
   "supportsLiveValidation" : false,
   "languages" : {
     "valyrian" : {
+      "FavouriteIds" : "Favourite login IDs",
       "LockTime" : "Privacy lock timeout",
-      "Email" : "Account email",
+      "UnlockKey" : "Vault unlock key",
       "Instance" : "Vaultwarden instance",
       "ClientSecret" : "API client secret",
+      "ServiceSync" : "Sync service",
       "ClientId" : "API client ID",
-      "MasterPassword" : "Master password",
+      "ServiceUrl" : "Sync service HTTPS URL",
+      "DirectSync" : "Direct",
       "Url" : "Vaultwarden HTTPS URL",
+      "SyncMode" : "Sync mode",
       "AppName" : "Vaultwarden for Garmin"
     }
   }

@@ -6,10 +6,11 @@ The app receives and stores:
 
 - Vaultwarden instance URL
 - User API client ID and client secret
-- Account email
-- Master password when entered for watch-side decryption
+- A password-derived key that can unlock the vault
 - Decrypted item names, usernames, passwords, folder IDs and URIs
 
-Garmin application storage is not documented as hardware-encrypted. Anyone who extracts watch storage may access copied credentials. Remove the app snapshot and credentials when the watch is lost or a secret is exposed.
+Anyone who extracts Garmin application storage may access copied credentials. The Windows helper sends the account email to the configured Vaultwarden instance to retrieve key derivation settings. It uses the master password locally to derive the unlock key.
 
-The app sends credentials only to the configured HTTPS Vaultwarden origin. It does not send credentials to Garmin, the project author or a third-party service.
+The watch sends its API credentials and bearer token to the configured HTTPS Vaultwarden URL using Garmin Connect as the network bridge. Saved plaintext login fields stay in the watch app.
+
+When sync service mode is selected, the watch also sends the bearer token to the configured self-hosted service. The service receives the encrypted vault response and keeps the login and folder data needed for syncing in memory for up to five minutes. The watch decrypts the pages locally and saves a plaintext copy of supported login fields for offline use.

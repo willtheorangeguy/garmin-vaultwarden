@@ -2,28 +2,14 @@
 import json
 import ssl
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs
 
 CLIENT_ID = "user.synthetic"
 CLIENT_SECRET = "synthetic-secret"
+EMAIL = "watch@example.test"
 
-SYNC = {
-    "profile": {"key": "2.synthetic-profile-key"},
-    "folders": [
-        {"id": "folder-personal", "name": "2.synthetic-personal"},
-        {"id": "folder-work", "name": "2.synthetic-work"},
-    ],
-    "ciphers": [
-        {"id": "item-1", "type": 1, "folderId": "folder-personal", "favorite": True,
-         "name": "2.synthetic-github", "login": {
-             "username": "2.synthetic-user", "password": "2.synthetic-password",
-             "uris": [{"uri": "2.synthetic-uri", "match": 0}], "totp": None}},
-        {"id": "item-2", "type": 1, "folderId": "folder-work", "favorite": False,
-         "name": "2.synthetic-cloud", "login": {
-             "username": "2.synthetic-admin", "password": "2.synthetic-secret",
-             "uris": [{"uri": "2.synthetic-cloud-uri", "match": 0}], "totp": None}},
-    ],
-    "object": "sync",
-}
+SYNC = json.loads(Path(__file__).with_name("sync.json").read_text(encoding="utf-8"))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -40,12 +26,24 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self):
+        length = int(self.headers.get("Content-Length", "0"))
+        body = self.rfile.read(length)
+        if self.path == "/identity/accounts/prelogin":
+            if json.loads(body).get("email") != EMAIL:
+                return self.reply(400, {"error": "invalid_email"})
+            return self.reply(200, {"kdf": 0, "kdfIterations": 650000})
         if self.path == "/identity/connect/token":
-            length = int(self.headers.get("Content-Length", "0"))
-            form = self.rfile.read(length).decode()
-            if "grant_type=client_credentials" not in form:
+            if self.headers.get_content_type() != "application/x-www-form-urlencoded":
+                return self.reply(415, {"error": "invalid_content_type"})
+            form = parse_qs(body.decode())
+            required = {"grant_type": ["client_credentials"], "scope": ["api"],
+                        "client_id": [CLIENT_ID], "client_secret": [CLIENT_SECRET]}
+            if any(form.get(key) != value for key, value in required.items()):
                 return self.reply(400, {"error": "invalid_grant"})
-            return self.reply(200, {"access_token": "synthetic-token", "expires_in": 3600})
+            if any(not form.get(key) for key in ("device_identifier", "device_name", "device_type")):
+                return self.reply(400, {"error": "invalid_grant"})
+            return self.reply(200, {"access_token": "synthetic-token", "expires_in": 3600,
+                                    "Key": SYNC["profile"]["key"]})
         return self.reply(404, {})
 
     def do_GET(self):
@@ -53,6 +51,14 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(401, {"Message": "Unauthorized"})
         if self.path == "/api/sync?excludeDomains=true":
             return self.reply(200, SYNC)
+        if self.path == "/api/ciphers":
+            return self.reply(200, {"data": SYNC["ciphers"], "continuationToken": None})
+        for endpoint, items in (("/api/ciphers/", SYNC["ciphers"]), ("/api/folders/", SYNC["folders"])):
+            if self.path.startswith(endpoint):
+                item_id = self.path.removeprefix(endpoint)
+                for item in items:
+                    if item["id"] == item_id:
+                        return self.reply(200, item)
         return self.reply(404, {})
 
 

@@ -15,7 +15,10 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
-java --class-path "%CIQ_SDK_PATH%\bin\monkeybrains.jar" "%~dp0ConfigureVaultwarden.java" "%~dp0Vaultwarden-settings.json" "%~dp0Vaultwarden.SET"
+set "VAULTWARDEN_MODE="
+if /i "%~1"=="favourites" set "VAULTWARDEN_MODE=favourites"
+if /i "%~1"=="service" set "VAULTWARDEN_MODE=service"
+java --class-path "%CIQ_SDK_PATH%\bin\monkeybrains.jar" "%~dp0ConfigureVaultwarden.java" "%~dp0Vaultwarden-settings.json" "%~dp0Vaultwarden.SET" %VAULTWARDEN_MODE%
 set "CIQ_RESULT=%ERRORLEVEL%"
 pause
 exit /b %CIQ_RESULT%

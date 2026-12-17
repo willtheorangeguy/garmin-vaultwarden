@@ -11,11 +11,20 @@
     <setting propertyKey="@Properties.clientSecret" title="@Strings.ClientSecret">
         <settingConfig type="password" maxLength="4096"/>
     </setting>
-    <setting propertyKey="@Properties.email" title="@Strings.Email">
-        <settingConfig type="alphaNumeric" maxLength="320"/>
+    <setting propertyKey="@Properties.unlockKey" title="@Strings.UnlockKey">
+        <settingConfig type="password" maxLength="44"/>
     </setting>
-    <setting propertyKey="@Properties.masterPassword" title="@Strings.MasterPassword">
-        <settingConfig type="password" maxLength="4096"/>
+    <setting propertyKey="@Properties.favouriteIds" title="@Strings.FavouriteIds">
+        <settingConfig type="alphaNumeric" maxLength="443"/>
+    </setting>
+    <setting propertyKey="@Properties.syncMode" title="@Strings.SyncMode">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.DirectSync</listEntry>
+            <listEntry value="1">@Strings.ServiceSync</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.serviceUrl" title="@Strings.ServiceUrl">
+        <settingConfig type="alphaNumeric" maxLength="512"/>
     </setting>
     <setting propertyKey="@Properties.lockSeconds" title="@Strings.LockTime">
         <settingConfig type="numeric" min="0" max="600"/>

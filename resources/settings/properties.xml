@@ -4,6 +4,10 @@
     <property id="clientSecret" type="string"></property>
     <property id="email" type="string"></property>
     <property id="masterPassword" type="string"></property>
+    <property id="unlockKey" type="string"></property>
+    <property id="favouriteIds" type="string"></property>
+    <property id="syncMode" type="number">0</property>
+    <property id="serviceUrl" type="string"></property>
     <property id="instanceName" type="string"></property>
     <property id="lockSeconds" type="number">60</property>
 </properties>

@@ -4,13 +4,21 @@ import Toybox.StringUtil;
 
 (:background)
 module VaultCrypto {
-    const KDF_ITERATIONS = 600000;
+    function base64Bytes(value) {
+        try {
+            return StringUtil.convertEncodedString(value, {
+                :fromRepresentation => StringUtil.REPRESENTATION_STRING_BASE64,
+                :toRepresentation => StringUtil.REPRESENTATION_BYTE_ARRAY
+            });
+        } catch (err) {
+            return null;
+        }
+    }
 
-    function bytesFromString(value) {
-        return StringUtil.convertEncodedString(value, {
-            :fromRepresentation => StringUtil.REPRESENTATION_STRING_PLAIN_TEXT,
-            :toRepresentation => StringUtil.REPRESENTATION_BYTE_ARRAY
-        });
+    function decodeMasterKey(value) {
+        if (value.length() != 44) { return null; }
+        var key = base64Bytes(value);
+        return key != null && key.size() == 32 ? key : null;
     }
 
     function hmacSha256(key, message) {
@@ -21,35 +29,17 @@ module VaultCrypto {
         return mac.digest();
     }
 
-    function pbkdf2Sha256(password, salt, iterations) {
-        var passwordBytes = bytesFromString(password);
-        var saltBytes = bytesFromString(salt);
-        var seed = new [saltBytes.size() + 4]b;
-        for (var i = 0; i < saltBytes.size(); i += 1) { seed[i] = saltBytes[i]; }
-        seed[saltBytes.size()] = 0;
-        seed[saltBytes.size() + 1] = 0;
-        seed[saltBytes.size() + 2] = 0;
-        seed[saltBytes.size() + 3] = 1;
-        var previous = hmacSha256(passwordBytes, seed);
-        var result = previous;
-        for (var iteration = 1; iteration < iterations; iteration += 1) {
-            previous = hmacSha256(passwordBytes, previous);
-            for (var j = 0; j < 32; j += 1) { result[j] = (result[j] ^ previous[j]) & 255; }
-        }
-        return result;
-    }
-
     function hkdfExpandSha256(info, master) {
-        var message = new [info.length() + 1]b;
-        for (var i = 0; i < info.length(); i += 1) {
-            message[i] = info.substring(i, i + 1).toCharArray()[0].toNumber();
-        }
-        message[info.length()] = 1;
+        var message = StringUtil.convertEncodedString(info, {
+            :fromRepresentation => StringUtil.REPRESENTATION_STRING_PLAIN_TEXT,
+            :toRepresentation => StringUtil.REPRESENTATION_BYTE_ARRAY
+        });
+        message.add(1);
         return hmacSha256(master, message);
     }
 
-    function splitProfileKey(profileKeyEnc, stretchedEnc, stretchedMac) {
-        var raw = decryptEncString(profileKeyEnc, stretchedEnc, stretchedMac);
+    function unwrapKey(wrappedKey, encKey, macKey) {
+        var raw = decryptEncString(wrappedKey, encKey, macKey);
         if (raw == null || raw.size() != 64) { return null; }
         var enc = new [32]b;
         var mac = new [32]b;
@@ -59,8 +49,9 @@ module VaultCrypto {
 
     function bytesEqual(left, right) {
         if (left == null || right == null || left.size() != right.size()) { return false; }
-        for (var i = 0; i < left.size(); i += 1) { if (left[i] != right[i]) { return false; } }
-        return true;
+        var difference = 0;
+        for (var i = 0; i < left.size(); i += 1) { difference |= left[i] ^ right[i]; }
+        return difference == 0;
     }
 
     function decryptEncString(enc, encKey, macKey) {
@@ -76,19 +67,11 @@ module VaultCrypto {
         var ivText = rest.substring(0, first);
         var ciphertextText = secondRest.substring(0, second);
         var macText = secondRest.substring(second + 1, secondRest.length());
-        var iv = StringUtil.convertEncodedString(ivText, {
-            :fromRepresentation => StringUtil.REPRESENTATION_STRING_BASE64,
-            :toRepresentation => StringUtil.REPRESENTATION_BYTE_ARRAY
-        });
-        var ciphertext = StringUtil.convertEncodedString(ciphertextText, {
-            :fromRepresentation => StringUtil.REPRESENTATION_STRING_BASE64,
-            :toRepresentation => StringUtil.REPRESENTATION_BYTE_ARRAY
-        });
-        var mac = StringUtil.convertEncodedString(macText, {
-            :fromRepresentation => StringUtil.REPRESENTATION_STRING_BASE64,
-            :toRepresentation => StringUtil.REPRESENTATION_BYTE_ARRAY
-        });
-        if (ciphertext == null || iv == null || mac == null || iv.size() != 16 || ciphertext.size() % 16 != 0) { return null; }
+        var iv = base64Bytes(ivText);
+        var ciphertext = base64Bytes(ciphertextText);
+        var mac = base64Bytes(macText);
+        if (ciphertext == null || iv == null || mac == null || iv.size() != 16 ||
+            mac.size() != 32 || ciphertext.size() == 0 || ciphertext.size() % 16 != 0) { return null; }
         var hmacMessage = new [iv.size() + ciphertext.size()]b;
         var offset = 0;
         for (var i = 0; i < iv.size(); i += 1) { hmacMessage[offset] = iv[i]; offset += 1; }
@@ -112,43 +95,72 @@ module VaultCrypto {
 
     function decryptText(enc, encKey, macKey) {
         var raw = decryptEncString(enc, encKey, macKey);
-        return raw == null ? null : raw.toString();
+        if (raw == null) { return null; }
+        return StringUtil.convertEncodedString(raw, {
+            :fromRepresentation => StringUtil.REPRESENTATION_BYTE_ARRAY,
+            :toRepresentation => StringUtil.REPRESENTATION_STRING_PLAIN_TEXT,
+            :encoding => StringUtil.CHAR_ENCODING_UTF8
+        });
     }
 
-    function decryptSync(sync, email, password) {
-        if (!(sync["profile"] instanceof Dictionary) || !(sync["profile"]["key"] instanceof String)) { return null; }
-        var salt = Config.trim(email.toLower());
-        var master = pbkdf2Sha256(password, salt, KDF_ITERATIONS);
+    function unwrapUserKey(wrappedKey, master) {
+        if (!(wrappedKey instanceof String)) { return null; }
         var stretchedEnc = hkdfExpandSha256("enc", master);
         var stretchedMac = hkdfExpandSha256("mac", master);
-        var userKeys = splitProfileKey(sync["profile"]["key"], stretchedEnc, stretchedMac);
+        return unwrapKey(wrappedKey, stretchedEnc, stretchedMac);
+    }
+
+    function decryptFolder(folder, userKeys) {
+        if (!(folder instanceof Dictionary) || !(folder["id"] instanceof String)) { return null; }
+        var name = decryptText(folder["name"], userKeys[0], userKeys[1]);
+        return [folder["id"], name == null ? "Unnamed folder" : name];
+    }
+
+    function isActiveLogin(cipher) {
+        return cipher instanceof Dictionary && cipher["type"] == 1 && cipher["id"] instanceof String &&
+            cipher["login"] instanceof Dictionary && cipher["deletedDate"] == null && cipher["archivedDate"] == null;
+    }
+
+    function loginKeys(cipher, userKeys) {
+        if (!isActiveLogin(cipher) || cipher["organizationId"] != null || cipher["reprompt"] == 1) { return null; }
+        return cipher["key"] == null ? userKeys : unwrapKey(cipher["key"], userKeys[0], userKeys[1]);
+    }
+
+    function decryptLogin(cipher, userKeys) {
+        var keys = loginKeys(cipher, userKeys);
+        if (keys == null) { return null; }
+        var login = cipher["login"];
+        var name = decryptText(cipher["name"], keys[0], keys[1]);
+        var username = decryptText(login["username"], keys[0], keys[1]);
+        var password = decryptText(login["password"], keys[0], keys[1]);
+        if (name == null || (login["username"] != null && username == null) ||
+            (login["password"] != null && password == null)) { return null; }
+        var uri = null;
+        if (login["uris"] instanceof Array && login["uris"].size() > 0 && login["uris"][0] instanceof Dictionary) {
+            uri = decryptText(login["uris"][0]["uri"], keys[0], keys[1]);
+        }
+        return [cipher["id"], name, username == null ? "" : username, password == null ? "" : password,
+                cipher["folderId"] instanceof String ? cipher["folderId"] : "", uri == null ? "" : uri,
+                cipher["favorite"] == true];
+    }
+
+    function decryptSync(sync, master) {
+        if (!(sync["profile"] instanceof Dictionary)) { return null; }
+        var userKeys = unwrapUserKey(sync["profile"]["key"], master);
         if (userKeys == null) { return null; }
         var folders = [];
         for (var i = 0; i < sync["folders"].size() && i < 100; i += 1) {
-            var folder = sync["folders"][i];
-            if (!(folder instanceof Dictionary) || !(folder["id"] instanceof String)) { continue; }
-            var folderName = decryptText(folder["name"], userKeys[0], userKeys[1]);
-            folders.add([folder["id"], folderName == null ? "Unnamed folder" : folderName]);
+            var folder = decryptFolder(sync["folders"][i], userKeys);
+            if (folder != null) { folders.add(folder); }
         }
         var items = [];
-        for (var j = 0; j < sync["ciphers"].size() && items.size() < 100; j += 1) {
+        var skipped = 0;
+        for (var j = 0; j < sync["ciphers"].size(); j += 1) {
             var cipher = sync["ciphers"][j];
-            if (!(cipher instanceof Dictionary) || cipher["type"] != 1 || !(cipher["id"] instanceof String) ||
-                !(cipher["login"] instanceof Dictionary)) { continue; }
-            var login = cipher["login"];
-            var name = decryptText(cipher["name"], userKeys[0], userKeys[1]);
-            var username = decryptText(login["username"], userKeys[0], userKeys[1]);
-            var passwordPlain = decryptText(login["password"], userKeys[0], userKeys[1]);
-            var uri = "";
-            if (login["uris"] instanceof Array && login["uris"].size() > 0 && login["uris"][0] instanceof Dictionary) {
-                uri = decryptText(login["uris"][0]["uri"], userKeys[0], userKeys[1]);
-                if (uri == null) { uri = ""; }
-            }
-            items.add([cipher["id"], name == null ? "Unnamed item" : name,
-                       username == null ? "" : username, passwordPlain == null ? "" : passwordPlain,
-                       cipher["folderId"] instanceof String ? cipher["folderId"] : "",
-                       uri, cipher["favorite"] == true]);
+            if (!isActiveLogin(cipher)) { continue; }
+            var item = items.size() < 100 ? decryptLogin(cipher, userKeys) : null;
+            if (item == null) { skipped += 1; } else { items.add(item); }
         }
-        return [folders, items];
+        return [folders, items, skipped];
     }
 }

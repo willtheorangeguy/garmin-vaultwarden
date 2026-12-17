@@ -1,0 +1,131 @@
+{
+  "profile": {
+    "key": "2.AAAAAAAAAAAAAAAAAAAAAQ==|1GSwKUfl1ilBaQBpm/8EYsqweK1SR76SSTuDqhXx0lZ53bsoZfxktZWYjdibH3nQMNUq2rFtTBoiMBl/lVp2Kyr4IAjPE5wd3zemPzh1HnY=|NuNy5hjSVZr7CMplyazt0VyV6rJDsDw1+LBdef9rJbg="
+  },
+  "folders": [
+    {
+      "id": "20000000-0000-4000-8000-000000000001",
+      "name": "2.AAAAAAAAAAAAAAAAAAAAAg==|V9jloOnVJLYMdtTHTV4xvg==|3d6miGUJrNBCn503AmVhw9t7PJPASan/FF2BX+PTPFw="
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000002",
+      "name": "2.AAAAAAAAAAAAAAAAAAAAAw==|F3wrU7wBXIwvthTxTvKu1w==|Px+wLfmUr1ZIoHo2AvDdy91Qml+CO6tCX08ofaWEDY8="
+    }
+  ],
+  "ciphers": [
+    {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "type": 1,
+      "folderId": "20000000-0000-4000-8000-000000000001",
+      "name": "2.AAAAAAAAAAAAAAAAAAAABA==|f9kJmIFFbBgwhh5g+v1L4Q==|A1btBPgiP7IPUBDvTQmOvn44oGeXhAZ9NHCtbNZ2Dwc=",
+      "login": {
+        "username": "2.AAAAAAAAAAAAAAAAAAAABQ==|Frkn9PssTv8ja/bB60K03Q==|z4QoksT+864iR+VjhrHUWNqw5NofDcFIk/K824ccghs=",
+        "password": "2.AAAAAAAAAAAAAAAAAAAABg==|izVssOmpDT2BSdr3KeTjMg==|esCkb498IRmZR0Dac/5DcHBDDgP6riXwi0E/5C70X1s=",
+        "uris": [
+          {
+            "uri": "2.AAAAAAAAAAAAAAAAAAAABw==|P2gE99DU2fDb5b4en6J37/4fblAaitzTraY8jGxaTsw=|9huHa4cbMg3o5rI1FAcWGHhaisHzs7qxQayQNOXtTKY="
+          }
+        ]
+      },
+      "favorite": true
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000002",
+      "type": 1,
+      "folderId": "20000000-0000-4000-8000-000000000001",
+      "name": "2.AAAAAAAAAAAAAAAAAAAACQ==|HBjxvIil1nViMs+Unyv2dw==|olpIkK1Ze7x4XhsCnXxlXmOmsq/hdgxxQWcitWeAx8U=",
+      "login": {
+        "username": "2.AAAAAAAAAAAAAAAAAAAACg==|TD25NyoajDX6qxzAhGl2/Q==|dEA1dBG8mbh3+FjvENo/7WUqIvbLbjLgKBect7zjp6k=",
+        "password": "2.AAAAAAAAAAAAAAAAAAAACw==|ortBYWxe6yf7dNqALgX/rw==|O+b2V5vLbQ/9IrJRzh7BTwpIeEGBNyOTFGIVSVgyD7A=",
+        "uris": [
+          {
+            "uri": "2.AAAAAAAAAAAAAAAAAAAADA==|1t9dhaW+aYWm5rWSGWZFqLhiZPE0BN1ZJcItFEkHwLU=|u+jJRZlr3WRhulYhR7T9Kq/3SCnZzGVzWae1EPTbAF0="
+          }
+        ]
+      },
+      "key": "2.AAAAAAAAAAAAAAAAAAAACA==|HipwrpJvqDSI4DFRnYo5bXqmfNEle8BwPPjDd1sQsj0vSPjaUVxmLszFvCH9QJFB3udbethlfOUv9UUKIYh9p/XbIXCDrTxlIaNE2mkkuck=|xs4ewoweqLxfatomPsGhAzrw8X50GEd4fR7yQ4Hl+Y0=",
+      "favorite": true
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000003",
+      "type": 1,
+      "folderId": "20000000-0000-4000-8000-000000000001",
+      "name": "2.AAAAAAAAAAAAAAAAAAAADQ==|T20+Wdsw+BBXYhO1vRXQkA==|Dpvp4XNQ4QVuLr9hF618HXYSBZvCHgheC2xH1LsRMWo=",
+      "login": {
+        "username": "2.AAAAAAAAAAAAAAAAAAAADg==|7Z91aBPd0X7R/Bd9nUe3KA==|x/bO+z1RI/704oosSALsnKRbOMQvgEcXmig3PzjUiTg=",
+        "password": "2.AAAAAAAAAAAAAAAAAAAADw==|vISDNm8IqaceA50HoMwFBA==|dDgCi5xEwxBAFNuWrVd1TJlgH1iFNk3s0JjpWT/DCGc=",
+        "uris": [
+          {
+            "uri": "2.AAAAAAAAAAAAAAAAAAAAEA==|jrs6P6ywYjr7qH2rrOjmjlsBOjBs3v30pfUpH2d9zfI=|24YvFB03w6t8hZLBHpZZ7ZUBQMvWEHeW3ppEG+pMAUE="
+          }
+        ]
+      },
+      "organizationId": "shared"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000004",
+      "type": 1,
+      "folderId": "20000000-0000-4000-8000-000000000001",
+      "name": "2.AAAAAAAAAAAAAAAAAAAAEQ==|ttNB58wVfHMuvu84x9OVWA==|urHn0yzKfcnAFs9rkQAoMCQ24AJf8er0bYPAc/fvmDw=",
+      "login": {
+        "username": "2.AAAAAAAAAAAAAAAAAAAAEg==|R4XsXLY83AjqtBh24seelw==|i6IWkM8WdsyeLPc6L4A6gz2n+nnwwNiLtpNTY00/St0=",
+        "password": "2.AAAAAAAAAAAAAAAAAAAAEw==|2RLYl+NBIsbWAmieHX9Kog==|E6DZFINL1bweHchOmaUSONI7inR9+I0j0NHceDPFvp4=",
+        "uris": [
+          {
+            "uri": "2.AAAAAAAAAAAAAAAAAAAAFA==|9UkQkwo68+/cNC/VEUEJvJNDhBdCXtv2G77QFN8H2wA=|xW34Jbu7dhLQMB3V9wVlcqEGUKaxR5W8eD5bOH5VA9A="
+          }
+        ]
+      },
+      "reprompt": 1
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000005",
+      "type": 1,
+      "folderId": "20000000-0000-4000-8000-000000000001",
+      "name": "2.AAAAAAAAAAAAAAAAAAAAFQ==|T9V6WbgI+zmKR9QO+4wyVw==|OWaEvOEgow6Sm6rfftNtrFKnoF3JM1bmTuH6BSNZmMo=",
+      "login": {
+        "username": "2.AAAAAAAAAAAAAAAAAAAAFg==|IIFcFWu61k9fRHQufmrhDg==|PayahenaUHC7Vgl1nM2abh/6jG+U+xzrerm8xljWtGI=",
+        "password": "2.AAAAAAAAAAAAAAAAAAAAFw==|aaMyD3nqPR6gYwcrJiIAdA==|lc4m0qamg657UlnFe6G+iHhbYyYRnPudPnjklA9MbvU=",
+        "uris": [
+          {
+            "uri": "2.AAAAAAAAAAAAAAAAAAAAGA==|eOaNrmvOi3GBswS+GVzNgawcXrZnOxNY93fnEbXt16M=|Oo4cXmyamHn8Od9ZaF0tqSm5cmgdWZ2hudboMFQUMEg="
+          }
+        ]
+      },
+      "deletedDate": "2025-01-01T00:00:00Z"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000006",
+      "type": 1,
+      "folderId": "20000000-0000-4000-8000-000000000001",
+      "name": "2.AAAAAAAAAAAAAAAAAAAAGQ==|n6JhnaSK81xCninydKPx+w==|80dtsYEsmvgJzYsizJOdLAjqKCxPuhi0oY3plNlVuK4=",
+      "login": {
+        "username": "2.AAAAAAAAAAAAAAAAAAAAGg==|5iJxPvdiNxz7+O6a9poJsQ==|0lpx9NXYkZEg4iZHtAQDyXsXFEpmCIXlzGUxq7J0ToY=",
+        "password": "2.AAAAAAAAAAAAAAAAAAAAGw==|AcZeNQHwsd0/4o1FKFKUtQ==|5QNMtedsgZ5Na44J4EIGcYJ8VGRR10ge3h7LINuk0Ns=",
+        "uris": [
+          {
+            "uri": "2.AAAAAAAAAAAAAAAAAAAAHA==|shPP9Sq/oboiEmgOUk9PgAqk2votDzaS8GRVNWmj1g0=|VrfZRf/Znqut3gT/OGyRlfS5QQyDjilJvim0VAt85JA="
+          }
+        ]
+      },
+      "archivedDate": "2025-01-01T00:00:00Z"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000007",
+      "type": 1,
+      "folderId": "20000000-0000-4000-8000-000000000001",
+      "name": "2.AAAAAAAAAAAAAAAAAAAAHQ==|kTFSJZc7Z3+6YEdIgrDqJw==|oz162v+3U/61x5VzEJuJPyAjR+CR/LQ1m2RlcVu5q5c=",
+      "login": {
+        "username": "2.AAAAAAAAAAAAAAAAAAAAHg==|JM8MO9oV4GD9mbw4xZkVWA==|oWkWAKGtTPjdDAIXLbffGNGAhKd9w1IuF8NBHuVcxLI=",
+        "password": "2.AAAAAAAAAAAAAAAAAAAAHw==|w/veQ3g8TfHskpbrvB5Qww==|Nuihp6wZ3o5+ksxsjR4E+h3F8iSec8xB6EsPP6hv5iM=",
+        "uris": [
+          {
+            "uri": "2.AAAAAAAAAAAAAAAAAAAAIA==|BDwaX2WNjGh4xWgOgFfCPHncNoFnx4O0uDAEYfZy0O0=|u2WIQvwD4ajsSDbKo89bceUf8uCJV8dlLh18XI1dBvU="
+          }
+        ]
+      },
+      "key": "2.invalid|invalid|invalid"
+    }
+  ],
+  "object": "sync"
+}

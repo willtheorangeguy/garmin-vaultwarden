@@ -2,6 +2,7 @@ import json
 import threading
 import unittest
 import http.client
+from urllib.parse import urlencode
 
 from mock.server import Handler, ThreadingHTTPServer
 
@@ -38,14 +39,28 @@ class FixtureTests(unittest.TestCase):
         code, body = self.get("/api/sync?excludeDomains=true", "synthetic-token")
         self.assertEqual(code, 200)
         self.assertEqual(body["object"], "sync")
-        self.assertEqual(len(body["ciphers"]), 2)
+        self.assertEqual(len(body["ciphers"]), 7)
         self.assertEqual(len(body["folders"]), 2)
+
+    def test_favourites_can_be_downloaded_individually(self):
+        token = "synthetic-token"
+        code, body = self.get("/api/ciphers", token)
+        self.assertEqual(code, 200)
+        favourite = body["data"][1]
+        self.assertTrue(favourite["favorite"])
+        code, body = self.get("/api/ciphers/" + favourite["id"], token)
+        self.assertEqual((code, body), (200, favourite))
+        code, body = self.get("/api/folders/" + favourite["folderId"], token)
+        self.assertEqual((code, body["id"]), (200, favourite["folderId"]))
 
     def test_oauth_fixture(self):
         conn = http.client.HTTPConnection(*self.server.server_address, timeout=2)
         try:
             conn.request("POST", "/identity/connect/token",
-                         body="grant_type=client_credentials&scope=api",
+                         body=urlencode({"grant_type": "client_credentials", "scope": "api",
+                                         "client_id": "user.synthetic", "client_secret": "synthetic-secret",
+                                         "device_identifier": "test", "device_name": "Fixture",
+                                         "device_type": 14}),
                          headers={"Content-Type": "application/x-www-form-urlencoded"})
             response = conn.getresponse()
             body = json.loads(response.read())

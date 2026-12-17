@@ -1,0 +1,34 @@
+# Set up the Vaultwarden sync service
+
+The service sends encrypted personal logins and folder names to the watch in small pages over HTTPS. After the first successful sync, **All logins**, **Favourites** and **Folders** open from the saved copy, including login details, even without the phone.
+
+## Run the service
+
+From the repository root on the server, build and run the container:
+
+```sh
+docker build -t garmin-vaultwarden-sync ./service
+docker run -d --name garmin-vaultwarden-sync --restart unless-stopped \
+  -p 127.0.0.1:8080:8080 \
+  -e VAULTWARDEN_URL=https://vaultwarden.example.com \
+  garmin-vaultwarden-sync
+```
+
+Set `VAULTWARDEN_URL` to the canonical address of the same Vaultwarden instance you configured on the watch. If your reverse proxy runs in Docker, you can put the service on its network and proxy to port 8080 by container name. Use an HTTP upstream only on a trusted private network.
+
+You can also run `python service/server.py` with Python 3.10 or later and `VAULTWARDEN_URL` set in the environment. It listens on `127.0.0.1:8080` by default.
+
+Configure your HTTPS reverse proxy to forward the service hostname to port 8080. For a path prefix such as `/garmin-vault`, have the proxy strip the prefix before forwarding. Disable response caching for the service and retain the `Authorization` header, keeping it out of logs. Test `GET /healthz` through the public-facing URL before configuring the watch. The paired phone needs to reach the service and trust its certificate.
+
+## Choose the mode
+
+1. Install the updated PRG. To add the service URL to an existing Windows settings file, run:
+
+   ```powershell
+   & ".\scripts\sideload-settings\Configure Vaultwarden.cmd" service
+   ```
+
+2. Enter the HTTPS service URL, such as `https://vault-sync.example.com`, and replace the settings file on the watch. When creating a fresh settings file, enter the service URL when the helper asks for it.
+3. Select **Sync service** under **Sync mode**. Press START while connected to download the vault. Once the sync completes, the watch opens the saved copy by default. Choose **Sync now** when you want to refresh it. A cancelled or failed refresh keeps the previous copy. The watch shows a storage error if it cannot save the vault.
+
+The service sees the bearer token and the encrypted Vaultwarden response. The master password, derived unlock key and API secret are never sent to the service. It holds encrypted pages in memory for up to five minutes during a sync. The watch decrypts and stores the login details in its app storage. A login that cannot fit in a page is shown in the unavailable count. Archived, deleted, organization-owned and master-password-reprompt items are excluded.

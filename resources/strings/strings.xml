@@ -4,7 +4,11 @@
     <string id="Url">Vaultwarden HTTPS URL</string>
     <string id="ClientId">API client ID</string>
     <string id="ClientSecret">API client secret</string>
-    <string id="Email">Account email</string>
-    <string id="MasterPassword">Master password</string>
+    <string id="UnlockKey">Vault unlock key</string>
+    <string id="FavouriteIds">Favourite login IDs</string>
+    <string id="SyncMode">Sync mode</string>
+    <string id="DirectSync">Direct</string>
+    <string id="ServiceSync">Sync service</string>
+    <string id="ServiceUrl">Sync service HTTPS URL</string>
     <string id="LockTime">Privacy lock timeout</string>
 </strings>
