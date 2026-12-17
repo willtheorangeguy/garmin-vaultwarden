@@ -35,6 +35,7 @@ class HomeView extends WatchUi.View {
     private var _service;
     private var _useService = false;
     private var _timer;
+    private var _listTheme;
     private var _snapshot;
     private var _filter = :all;
     private var _filterTitle = "All logins";
@@ -51,6 +52,7 @@ class HomeView extends WatchUi.View {
         _sync = new VaultSync(method(:receiveSync));
         _service = new PagedVault(method(:receiveSync), method(:serviceProgress));
         _timer = new Timer.Timer();
+        _listTheme = new VaultListTheme();
     }
 
     function onShow() as Void { reload(); }
@@ -373,6 +375,11 @@ class HomeView extends WatchUi.View {
     }
 
     function onUpdate(dc) as Void {
+        if (_screen == :home || _screen == :folders || _screen == :items || _screen == :mode) {
+            var favouriteIndex = _screen == :items ? (_useService ? 4 : 6) : null;
+            _listTheme.draw(dc, _title, _rows, _cursor, _status, favouriteIndex);
+            return;
+        }
         var center = dc.getWidth() / 2;
         var width = dc.getWidth() - 104;
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
@@ -381,15 +388,8 @@ class HomeView extends WatchUi.View {
             Graphics.TEXT_JUSTIFY_CENTER);
         if (_screen == :detail) {
             drawDetails(dc, center, width);
-        } else if (_rows.size() > 0) {
-            var first = (_cursor / 5) * 5;
-            for (var i = first; i < _rows.size() && i < first + 5; i += 1) {
-                dc.setColor(i == _cursor ? Graphics.COLOR_YELLOW : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-                dc.drawText(center, 90 + (i - first) * 43, Graphics.FONT_SMALL,
-                    fit(dc, _rows[i][0], Graphics.FONT_SMALL, width), Graphics.TEXT_JUSTIFY_CENTER);
-            }
         } else {
-            var area = new WatchUi.TextArea({:text => _screen == :items ? "No logins" : _message,
+            var area = new WatchUi.TextArea({:text => _message,
                 :font => Graphics.FONT_SMALL, :locX => 52, :locY => 85, :width => width,
                 :height => dc.getHeight() - 170,
                 :justification => Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER});

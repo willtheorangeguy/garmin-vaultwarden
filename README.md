@@ -23,6 +23,8 @@ The watch stores an API key, a password-derived vault unlock key and decrypted v
 
 ## Sideload configuration
 
+Download `Vaultwarden.prg` and the Windows settings generator from the [latest GitHub release](https://github.com/willtheorangeguy/garmin-vaultwarden/releases/latest). Use the two files from the same release.
+
 The temporary Windows `.SET` workflow is documented in [docs/SETUP.md](docs/SETUP.md). Build the release PRG with:
 
 ```powershell
