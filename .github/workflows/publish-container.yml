@@ -51,8 +51,12 @@ jobs:
             -e VAULTWARDEN_URL=https://vaultwarden.example.invalid vaultwarden-sync-smoke)
           trap 'docker rm -f "$container" >/dev/null' EXIT
           endpoint=$(docker port "$container" 8080/tcp)
-          curl --fail --silent --show-error --retry 10 --retry-connrefused "http://$endpoint/healthz" |
-            jq -e '.status == "ok"'
+          if ! response=$(curl --fail --silent --show-error --max-time 3 \
+            --retry 10 --retry-all-errors --retry-delay 1 "http://$endpoint/healthz") ||
+            ! jq -e '.status == "ok"' <<< "$response"; then
+            docker logs "$container" >&2
+            exit 1
+          fi
 
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
         with:
